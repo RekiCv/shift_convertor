@@ -42,3 +42,5 @@ The FFmpeg, qpdf, and Ghostscript engines are detected in the system `PATH` and 
 ## Features
 
 - Batch video and audio, with FFmpeg progress, remux with fallback
+
+## The web has been developed with AI help
