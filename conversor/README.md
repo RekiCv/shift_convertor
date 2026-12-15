@@ -1,8 +1,8 @@
 # LocalShift
 
-Aplicación de escritorio Tauri v2 para convertir archivos y procesar PDF localmente. La aplicación no crea cuentas, no registra analíticas y no realiza solicitudes de red durante su uso.
+Tauri v2 desktop application for converting files and processing PDFs locally. The app does not create accounts, track analytics, or make network requests during use.
 
-## Estructura
+## Structure
 
 ```text
 conversor/
@@ -25,25 +25,20 @@ conversor/
     └── app.js
 ```
 
-## Requisitos para compilar
+## Build Requirements
 
-- Rust estable y Cargo.
+- Stable Rust and Cargo.
 - Tauri CLI v2 (`cargo install tauri-cli --version "^2"`).
-- En Linux, dependencias de compilación de Tauri/WebKitGTK y GTK requeridas por Tauri.
-- En Windows, herramientas de compilación de Microsoft C++ y WebView2 Runtime.
-- FFmpeg y ffprobe en `PATH` para vídeo y audio.
-- qpdf en `PATH` para cifrar, descifrar, unir y dividir PDF.
-- Ghostscript en `PATH` para comprimir PDF y optimizar sus imágenes.
+- On Linux, Tauri/WebKitGTK and GTK build dependencies required by Tauri.
+- On Windows, Microsoft C++ build tools and WebView2 Runtime.
+- FFmpeg and ffprobe in `PATH` for video and audio.
+- qpdf in `PATH` for encrypting, decrypting, merging, and splitting PDFs.
+- Ghostscript in `PATH` for compressing PDFs and optimizing their images.
 
-Desde la carpeta del proyecto, compila e inicia en modo desarrollo con `cargo tauri dev`; genera instaladores para la plataforma actual con `cargo tauri build`.
+From the project folder, compile and start in development mode with `cargo tauri dev`; build installers for the current platform with `cargo tauri build`.
 
-Los motores FFmpeg, qpdf y Ghostscript se detectan en el `PATH` del sistema y no se descargan ni se comunican con servicios externos. Las contraseñas PDF se entregan a qpdf mediante un archivo temporal, no como argumentos del proceso. La disponibilidad de cada herramienta depende de que esté instalada localmente.
+The FFmpeg, qpdf, and Ghostscript engines are detected in the system `PATH` and are not downloaded or communicated with external services. PDF passwords are passed to qpdf via a temporary file, not as process arguments. Each tool's availability depends on it being installed locally.
 
-## Funcionalidades
+## Features
 
-- Vídeo y audio por lotes, con progreso de FFmpeg, remux con fallback, recorte, escalado, normalización y opciones de calidad.
-- Imágenes por lotes en PNG, JPG, WebP, BMP, TIFF y GIF, con redimensionado proporcional y control de calidad JPG; todo mediante el crate local `image`.
-- PDF local con cifrado AES-256, descifrado, combinación, extracción de rangos/separación por página y recompresión mediante Ghostscript.
-- Texto y datos: Markdown/HTML, JSON/YAML, JSON/CSV y limpieza/formateo de texto.
-- Arrastrar y soltar, selección de carpeta de destino y acceso a la carpeta al terminar.
-
+- Batch video and audio, with FFmpeg progress, remux with fallback
