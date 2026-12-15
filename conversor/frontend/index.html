@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>LocalShift</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="LocalShift inicio">
+          <span class="brand-mark">L</span>
+          <span>LocalShift</span>
+        </a>
+        <span class="privacy"><i></i> Solo en este dispositivo</span>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">CONVERSIÓN LOCAL · SIN NUBE</p>
+          <h1>Todo listo para cambiar de formato.</h1>
+          <p class="subtitle">Tus archivos nunca salen de este dispositivo.</p>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Herramientas">
+        <button class="tab active" data-tab="video">Vídeo</button>
+        <button class="tab" data-tab="audio">Audio</button>
+        <button class="tab" data-tab="images">Imágenes</button>
+        <button class="tab" data-tab="pdf">PDF</button>
+        <button class="tab" data-tab="text">Texto y datos</button>
+      </nav>
+
+      <section class="workspace">
+        <div class="panel active" id="panel-video">
+          <div class="panel-heading">
+            <div><h2>Convertir vídeo</h2><p>Conversión por lotes con FFmpeg instalado en tu equipo.</p></div>
+            <span class="engine">FFMPEG</span>
+          </div>
+          <div class="dropzone" data-file-drop="media">
+            <span class="drop-icon">↥</span>
+            <strong>Arrastra tus vídeos aquí</strong>
+            <span>o <button class="text-button" data-pick="media">elige archivos</button></span>
+            <small>MP4, MKV, WEBM, MOV, AVI, GIF</small>
+          </div>
+          <div class="file-list" id="media-files"></div>
+          <div class="form-grid">
+            <label>Formato de salida
+              <select id="video-format">
+                <option>mp4</option><option>mkv</option><option>webm</option><option>mov</option><option>avi</option><option>gif</option><option>mp3</option><option>wav</option><option>flac</option><option>ogg</option><option>aac</option><option>m4a</option><option>opus</option>
+              </select>
+            </label>
+            <label>Resolución
+              <select id="video-resolution"><option value="">Original</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select>
+            </label>
+            <label>Compresión
+              <select id="video-preset"><option value="fast">Rápida · fast</option><option value="ultrafast">Muy rápida · ultrafast</option></select>
+            </label>
+            <label>Calidad · CRF <span id="crf-label" class="inline-value">23</span>
+              <input id="video-crf" type="range" min="0" max="51" value="23">
+            </label>
+          </div>
+          <div class="check-row">
+            <label class="check"><input id="video-remux" type="checkbox"> Conservar calidad original (remux cuando sea compatible)</label>
+            <label class="check"><input id="video-extract" type="checkbox"> Extraer solo audio</label>
+          </div>
+          <div class="output-row"><label for="output-dir">Carpeta de destino</label><input id="output-dir" placeholder="Junto al archivo original"><button class="secondary" data-pick-folder>Elegir</button></div>
+          <div class="progress-wrap" id="progress-media"><div class="progress-track"><span></span></div><p></p></div>
+          <button class="primary" data-run="media">Convertir vídeos <span>→</span></button>
+        </div>
+
+        <div class="panel" id="panel-audio">
+          <div class="panel-heading">
+            <div><h2>Convertir audio</h2><p>Recorta, normaliza y convierte audio sin conexión.</p></div>
+            <span class="engine">FFMPEG</span>
+          </div>
+          <div class="dropzone" data-file-drop="media">
+            <span class="drop-icon">♫</span><strong>Arrastra tus audios aquí</strong>
+            <span>o <button class="text-button" data-pick="media">elige archivos</button></span>
+            <small>MP3, WAV, FLAC, OGG, AAC, M4A, OPUS</small>
+          </div>
+          <div class="file-list" id="media-files-audio"></div>
+          <div class="form-grid">
+            <label>Formato de salida
+              <select id="audio-format"><option>mp3</option><option>wav</option><option>flac</option><option>ogg</option><option>aac</option><option>m4a</option><option>opus</option></select>
+            </label>
+            <label>Bitrate
+              <select id="audio-bitrate"><option>128k</option><option selected>192k</option><option>320k</option></select>
+            </label>
+            <label>Inicio del recorte · segundos<input id="trim-start" type="number" min="0" step="0.1" placeholder="0"></label>
+            <label>Fin del recorte · segundos<input id="trim-end" type="number" min="0" step="0.1" placeholder="Sin recorte"></label>
+          </div>
+          <div class="check-row">
+            <label class="check"><input id="audio-lossless" type="checkbox"> Sin pérdida (WAV o FLAC)</label>
+            <label class="check"><input id="audio-normalize" type="checkbox"> Normalizar volumen</label>
+          </div>
+          <div class="output-row"><label for="output-dir-audio">Carpeta de destino</label><input id="output-dir-audio" placeholder="Junto al archivo original"><button class="secondary" data-pick-folder>Elegir</button></div>
+          <div class="progress-wrap" id="progress-audio"><div class="progress-track"><span></span></div><p></p></div>
+          <button class="primary" data-run="audio">Convertir audio <span>→</span></button>
+        </div>
+
+        <div class="panel" id="panel-images">
+          <div class="panel-heading">
+            <div><h2>Transformar imágenes</h2><p>Convierte formatos, ajusta dimensiones y procesa lotes sin conexión.</p></div>
+            <span class="engine">RUST · LOCAL</span>
+          </div>
+          <div class="dropzone" data-file-drop="images">
+            <span class="drop-icon">▧</span><strong>Arrastra tus imágenes aquí</strong>
+            <span>o <button class="text-button" data-pick="images">elige archivos</button></span>
+            <small>PNG, JPG, WEBP, BMP, TIFF, GIF</small>
+          </div>
+          <div class="file-list" id="image-files"></div>
+          <div class="form-grid">
+            <label>Formato de salida
+              <select id="image-format"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option><option value="bmp">BMP</option><option value="tiff">TIFF</option><option value="gif">GIF</option></select>
+            </label>
+            <label>Calidad JPG <span id="image-quality-label" class="inline-value">88</span>
+              <input id="image-quality" type="range" min="1" max="100" value="88">
+            </label>
+            <label>Ancho máximo · px<input id="image-width" type="number" min="1" max="20000" placeholder="Original"></label>
+            <label>Alto máximo · px<input id="image-height" type="number" min="1" max="20000" placeholder="Original"></label>
+          </div>
+          <p class="hint">El redimensionado conserva la proporción. En GIF animados se convierte el primer fotograma.</p>
+          <div class="output-row"><label for="image-output-dir">Carpeta de destino</label><input id="image-output-dir" placeholder="Junto al archivo original"><button class="secondary" data-pick-folder>Elegir</button></div>
+          <div class="progress-wrap" id="progress-images"><div class="progress-track"><span></span></div><p></p></div>
+          <button class="primary" data-run="images">Transformar imágenes <span>→</span></button>
+        </div>
+
+        <div class="panel" id="panel-pdf">
+          <div class="panel-heading">
+            <div><h2>Herramientas PDF</h2><p>Combina, extrae, protege o comprime documentos localmente.</p></div>
+            <span class="engine">QPDF · GHOSTSCRIPT</span>
+          </div>
+          <div class="dropzone compact" data-file-drop="pdf">
+            <span class="drop-icon">▤</span><strong>Arrastra tus PDF aquí</strong>
+            <span>o <button class="text-button" data-pick="pdf">elige archivos</button></span>
+          </div>
+          <div class="file-list" id="pdf-files"></div>
+          <div class="form-grid">
+            <label>Acción
+              <select id="pdf-action">
+                <option value="merge">Unir PDF</option><option value="split">Dividir / extraer páginas</option><option value="encrypt">Cifrar con contraseña AES-256</option><option value="decrypt">Descifrar PDF</option><option value="compress">Comprimir y optimizar imágenes</option>
+              </select>
+            </label>
+            <label id="pdf-range-wrap" class="conditional">Páginas a extraer<input id="pdf-range" placeholder="Ej.: 1-3, 5 o todo"></label>
+            <label id="pdf-password-wrap" class="conditional">Contraseña actual<input id="pdf-password" type="password" autocomplete="off"></label>
+            <label id="pdf-confirm-wrap" class="conditional">Confirmar nueva contraseña<input id="pdf-confirm" type="password" autocomplete="new-password"></label>
+            <label id="pdf-new-password-wrap" class="conditional">Nueva contraseña<input id="pdf-new-password" type="password" autocomplete="new-password"></label>
+          </div>
+          <p class="hint" id="pdf-hint">Para cifrar se usa AES-256 mediante qpdf; para comprimir imágenes se requiere Ghostscript.</p>
+          <div class="output-row"><label for="output-dir-pdf">Carpeta de destino</label><input id="output-dir-pdf" placeholder="Junto al archivo original"><button class="secondary" data-pick-folder>Elegir</button></div>
+          <div class="progress-wrap" id="progress-pdf"><div class="progress-track"><span></span></div><p></p></div>
+          <button class="primary" data-run="pdf">Procesar PDF <span>→</span></button>
+        </div>
+
+        <div class="panel" id="panel-text">
+          <div class="panel-heading">
+            <div><h2>Texto y datos</h2><p>Conversiones instantáneas y limpieza de texto en tu equipo.</p></div>
+            <span class="engine">LOCAL</span>
+          </div>
+          <div class="form-grid text-selectors">
+            <label>Desde<select id="text-from"><option value="markdown">Markdown</option><option value="html">HTML</option><option value="json">JSON</option><option value="yaml">YAML</option><option value="csv">CSV</option><option value="txt">Texto plano</option></select></label>
+            <span class="swap-arrow">→</span>
+            <label>Hacia<select id="text-to"><option value="html">HTML</option><option value="markdown">Markdown</option><option value="yaml">YAML</option><option value="json">JSON</option><option value="csv">CSV</option><option value="txt">Texto plano</option></select></label>
+          </div>
+          <div class="text-editors">
+            <label>Entrada<textarea id="text-input" spellcheck="false" placeholder="Pega o escribe tu contenido aquí…"></textarea></label>
+            <label>Resultado<textarea id="text-output" spellcheck="false" readonly placeholder="El resultado aparecerá aquí…"></textarea></label>
+          </div>
+          <div class="check-row"><label class="check"><input id="text-minify" type="checkbox"> Minificar JSON / normalizar texto</label></div>
+          <div class="text-actions"><button class="secondary" id="copy-result">Copiar resultado</button><button class="primary" id="convert-text">Convertir <span>→</span></button></div>
+        </div>
+      </section>
+
+      <footer><span id="status">Listo para trabajar sin conexión.</span><span>LocalShift <b>·</b> Sin telemetría</span></footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
